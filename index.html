@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NV Launcher</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+  <!-- Launcher CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =====================================================
+       SETTINGS PANEL
+  ====================================================== -->
+
+  <div id="settingsPanel" class="settings-panel">
+
+    <!-- BACK BUTTON -->
+    <button id="closeSettingsBtn" class="close-settings-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Bosh Sahifa</span>
+    </button>
+
+    <!-- SETTINGS SIDEBAR -->
+    <div class="settings-sidebar">
+
+      <div class="settings-header">
+        <i class="fa-solid fa-gear"></i>
+
+        <div>
+          <b>Settings</b>
+          <small>Launcher sozlamalari</small>
+        </div>
+      </div>
+
+
+      <!-- GENERAL -->
+      <button class="settings-tab active" data-tab="general">
+        <i class="fa-solid fa-gear"></i>
+        <span>General</span>
+      </button>
+
+
+      <!-- PERFORMANCE -->
+      <button class="settings-tab" data-tab="performance">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Performance</span>
+      </button>
+
+
+      <!-- GAME -->
+      <button class="settings-tab" data-tab="game">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>Game</span>
+      </button>
+
+
+      <!-- DOWNLOADS -->
+      <button class="settings-tab" data-tab="downloads">
+        <i class="fa-solid fa-download"></i>
+        <span>Downloads</span>
+      </button>
+
+
+      <!-- ABOUT -->
+      <button class="settings-tab" data-tab="about">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>About</span>
+      </button>
+
+    </div>
+
+
+    <!-- SETTINGS CONTENT -->
+    <div class="settings-content">
+
+
+      <!-- =================================================
+           GENERAL
+      ================================================== -->
+
+      <div class="settings-page active" id="general">
+
+        <h1>General</h1>
+        <p>Launcher umumiy sozlamalari</p>
+
+
+        <div class="setting-card">
+
+          <div>
+            <b>Start launcher automatically</b>
+            <small>
+              Windows ishga tushganda launcher ochiladi
+            </small>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="autoStartSetting" />
+            <span></span>
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =================================================
+           PERFORMANCE
+      ================================================== -->
+
+      <div class="settings-page" id="performance">
+
+        <h1>Performance</h1>
+
+        <p>
+          Minecraft ishlashini kompyuteringizga moslang
+        </p>
+
+
+        <!-- PERFORMANCE MODE -->
+        <div class="setting-card">
+
+          <div>
+            <b>Performance Mode</b>
+
+            <small>
+              Launcher va o‘yin uchun tayyor profil
+            </small>
+          </div>
+
+          <select id="performanceMode">
+
+            <option value="potato">
+              Potato — Maximum FPS
+            </option>
+
+            <option value="low">
+              Low — Low-End PC
+            </option>
+
+            <option value="balanced" selected>
+              Balanced — Recommended
+            </option>
+
+            <option value="high">
+              High FPS — High-End PC
+            </option>
+
+            <option value="custom">
+              Custom — Manual
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- RAM -->
+        <div class="setting-card">
+
+          <div>
+            <b>RAM</b>
+
+            <small>
+              Minecraft uchun ajratiladigan RAM
+            </small>
+          </div>
+
+          <select id="ramSetting">
+
+            <option value="auto">
+              Auto — Recommended
+            </option>
+
+            <option value="2">
+              2 GB — Low-End
+            </option>
+
+            <option value="3">
+              3 GB
+            </option>
+
+            <option value="4">
+              4 GB — Recommended
+            </option>
+
+            <option value="5">
+              5 GB
+            </option>
+
+            <option value="6">
+              6 GB — High Performance
+            </option>
+
+            <option value="8">
+              8 GB — High-End
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- JAVA -->
+        <div class="setting-card">
+
+          <div>
+            <b>Java</b>
+
+            <small>
+              Minecraft uchun Java versiyasi
+            </small>
+          </div>
+
+          <select id="javaSetting">
+
+            <option value="auto">
+              Auto — Recommended
+            </option>
+
+            <option value="8">
+              Java 8 — Older Versions
+            </option>
+
+            <option value="17">
+              Java 17 — 1.17–1.20.4
+            </option>
+
+            <option value="21">
+              Java 21 — 1.20.5+
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- FPS -->
+        <div class="setting-card">
+
+          <div>
+            <b>FPS Limit</b>
+
+            <small>
+              Launcher tomonidan tavsiya qilinadigan FPS
+            </small>
+          </div>
+
+          <select id="fpsSetting">
+
+            <option value="unlimited">
+              Unlimited — Maximum FPS
+            </option>
+
+            <option value="60">
+              60 FPS — Stable
+            </option>
+
+            <option value="120">
+              120 FPS — Smooth
+            </option>
+
+            <option value="144">
+              144 FPS — 144Hz
+            </option>
+
+            <option value="240">
+              240 FPS — 240Hz
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- PERFORMANCE MODS -->
+        <h2>Performance Mods</h2>
+
+
+        <!-- SODIUM -->
+        <div class="setting-card">
+
+          <div>
+            <b>Sodium</b>
+
+            <small>
+              Rendering va FPS optimizatsiyasi
+            </small>
+          </div>
+
+          <label class="switch">
+
+            <input type="checkbox" id="sodiumSetting" checked />
+
+            <span></span>
+
+          </label>
+
+        </div>
+
+
+
+        <!-- LITHIUM -->
+        <div class="setting-card">
+
+          <div>
+            <b>Lithium</b>
+
+            <small>
+              Game logic optimizatsiyasi
+            </small>
+          </div>
+
+          <label class="switch">
+
+            <input type="checkbox" id="lithiumSetting" checked />
+
+            <span></span>
+
+          </label>
+
+        </div>
+
+
+
+        <!-- FERRITECORE -->
+        <div class="setting-card">
+
+          <div>
+            <b>FerriteCore</b>
+
+            <small>
+              RAM foydalanishini kamaytiradi
+            </small>
+          </div>
+
+          <label class="switch">
+
+            <input type="checkbox" id="ferriteSetting" checked />
+
+            <span></span>
+
+          </label>
+
+        </div>
+
+
+
+        <!-- SAVE -->
+        <button id="savePerformance" class="save-btn">
+          <i class="fa-solid fa-check"></i>
+          <span>Save Settings</span>
+        </button>
+
+      </div>
+
+
+
+      <!-- =================================================
+           GAME
+      ================================================== -->
+
+      <div class="settings-page" id="game">
+
+        <h1>Game</h1>
+
+        <p>
+          Minecraft game sozlamalari
+        </p>
+
+      </div>
+
+
+
+      <!-- =================================================
+           DOWNLOADS
+      ================================================== -->
+
+      <div class="settings-page" id="downloads">
+
+        <h1>Downloads</h1>
+
+        <p>
+          Yuklash sozlamalari
+        </p>
+
+      </div>
+
+
+
+      <!-- =================================================
+           ABOUT
+      ================================================== -->
+
+      <div class="settings-page" id="about">
+
+        <h1>About</h1>
+
+        <p>
+          Neoterra Launcher
+        </p>
+
+        <small>
+          Version 0.1.0
+        </small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+  <!-- =====================================================
+       PROFILE MODAL
+  ====================================================== -->
+
+  <div class="profile-modal" id="profileModal" hidden>
+
+    <div class="profile-box">
+
+      <button class="profile-close" id="profileClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+
+      <div class="profile-avatar">
+        <span class="avatar"></span>
+      </div>
+
+
+      <h2>Profil</h2>
+
+      <p class="muted">
+        Minecraft profilingiz
+      </p>
+
+
+      <label class="profile-label">
+        Minecraft username
+      </label>
+
+
+      <div class="profile-name-row">
+
+        <input id="profileName" class="field" type="text" maxlength="16" placeholder="Username" autocomplete="off" />
+
+        <button class="go" id="profileSave">
+          <i class="fa-solid fa-floppy-disk"></i>
+          Saqlash
+        </button>
+
+      </div>
+
+
+      <div class="profile-status" id="profileStatus"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       MAIN LOBBY
+  ====================================================== -->
+
+  <div class="lobby" data-page="home">
+
+
+    <!-- BACKGROUND -->
+    <div class="bg">
+
+      <video id="bgVideo" autoplay muted playsinline></video>
+
+      <canvas id="bgCanvas" hidden></canvas>
+
+    </div>
+
+
+
+    <!-- BRAND -->
+    <div class="brand">
+
+      <img src="assets/logo.ico" alt="" />
+
+      <span>NOVA</span>
+
+    </div>
+
+
+
+    <!-- TOP RIGHT -->
+    <div class="topright">
+
+
+      <!-- PROFILE -->
+      <button class="chip me profile-btn" id="profileBtn">
+
+        <span class="avatar" id="profileAvatar"></span>
+
+        <b id="nick">
+          Player
+        </b>
+
+        <span class="lvl">
+          LVL 1
+        </span>
+
+      </button>
+
+
+
+      <!-- COINS -->
+      <span class="chip">
+
+        <i class="fa-solid fa-coins"></i>
+
+        <span>0</span>
+
+      </span>
+
+
+
+      <!-- BACKGROUND -->
+      <button class="chip btn" id="bgBtn" title="Fonni o‘zgartirish">
+
+        <i class="fa-solid fa-image"></i>
+
+      </button>
+
+
+
+      <!-- SETTINGS -->
+      <button id="settingsBtn" class="settings-btn" title="Sozlamalar">
+
+        <i class="fa-solid fa-gear"></i>
+
+      </button>
+
+    </div>
+
+
+
+    <!-- =================================================
+         LEFT NAVIGATION
+    ================================================== -->
+
+    <nav class="rail">
+
+
+      <!-- HOME -->
+      <a class="tab active" data-page="home" data-label="Bosh sahifa">
+        <i class="fa-solid fa-house"></i>
+      </a>
+
+
+      <!-- MARKET -->
+      <a class="tab" data-page="market" data-label="Market">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </a>
+
+      <!-- MODS -->
+      <a class="tab" data-page="mods" data-label="Modlar">
+        <i class="fa-solid fa-puzzle-piece"></i>
+      </a>
+
+
+      <!-- SKINS -->
+      <a class="tab" data-page="skins" data-label="Skinlar">
+        <i class="fa-solid fa-shirt"></i>
+      </a>
+
+
+      <!-- SERVERS -->
+      <a class="tab" data-page="servers" data-label="Serverlar">
+        <i class="fa-solid fa-globe"></i>
+      </a>
+
+
+      <!-- NEWS -->
+      <a class="tab" data-page="news" data-label="Yangiliklar">
+        <i class="fa-solid fa-bullhorn"></i>
+      </a>
+
+    </nav>
+
+
+
+    <!-- =================================================
+         HOME STAGE
+    ================================================== -->
+
+
+
+    <section class="stage home">
+
+      <div class="glow"></div>
+
+
+      <canvas id="skinCanvas" class="skin"></canvas>
+
+
+      <div class="skinbar">
+
+
+        <button class="chip btn" id="skinPick">
+
+          <i class="fa-solid fa-shirt"></i>
+
+          <span>Skin tanlash</span>
+
+        </button>
+
+
+        <button class="chip btn" id="skinReset" title="Nik skiniga qaytish">
+
+          <i class="fa-solid fa-rotate-left"></i>
+
+        </button>
+
+
+        <input type="file" id="skinFile" accept="image/png" hidden />
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         HOME CARDS
+    ================================================== -->
+
+    <aside class="cards home">
+
+
+      <div class="card">
+
+        <small>Server</small>
+
+        <b>Neoterra</b>
+
+        <span class="muted">
+          Tez orada onlayn
+        </span>
+
+      </div>
+
+
+      <div class="card">
+
+        <small>Yangilik</small>
+
+        <b>NT Launcher yangilandi</b>
+
+        <span class="muted">
+          Modlar va serverlar qo‘shildi
+        </span>
+
+      </div>
+
+
+      <div class="card hint">
+
+        <span class="muted">
+          Modlar ishlashi uchun Fabric ni tanlang
+        </span>
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         LAUNCH AREA
+    ================================================== -->
+
+    <div class="launch home">
+
+
+      <!-- VERSION -->
+      <label class="blk">
+
+        <small>
+          Versiya
+        </small>
+
+        <select id="versionSel" class="field"></select>
+
+      </label>
+
+
+
+      <!-- LOADER -->
+      <div class="blk">
+
+        <small>
+          Yuklovchi
+        </small>
+
+
+        <div class="loaders">
+
+          <button class="ld sel" data-l="vanilla">
+            <i class="fa-solid fa-cube"></i>
+            Vanilla
+          </button>
+
+
+          <button class="ld" data-l="fabric">
+            <i class="fa-solid fa-layer-group"></i>
+            Fabric
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- PLAY -->
+      <button id="play">
+
+        <i class="fa-solid fa-play"></i>
+
+        <span>O‘YNASH</span>
+
+        <small id="playVer">
+          Vanilla 1.20.1
+        </small>
+
+      </button>
+
+
+
+      <!-- PROGRESS -->
+      <div class="pbar">
+
+        <i id="bar"></i>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         MODS PAGE
+    ================================================== -->
+
+    <section class="page" id="page-mods">
+
+
+      <div class="searchbar">
+
+        <input id="modQuery" class="field" placeholder="Mod qidirish (masalan: sodium)" />
+
+
+        <button class="go" id="modSearch">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          Qidirish
+
+        </button>
+
+      </div>
+
+
+      <h3>
+        Natijalar
+        <small id="modFor"></small>
+      </h3>
+
+
+      <div id="modResults" class="list"></div>
+
+
+      <h3 class="gap">
+        O‘rnatilgan modlar
+      </h3>
+
+
+      <div id="modInstalled" class="list"></div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SERVERS PAGE
+    ================================================== -->
+
+    <section class="page" id="page-servers">
+
+      <h3>
+        Serverlar
+      </h3>
+
+
+      <div id="serverList" class="list"></div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         COMING SOON
+    ================================================== -->
+
+    <section class="page" id="page-soon">
+
+      <h3>
+        Tez orada
+      </h3>
+
+      <p class="muted">
+        Bu bo‘lim keyingi yangilanishda qo‘shiladi.
+      </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SKINS PAGE
+    ================================================== -->
+
+    <section class="page" id="page-skins">
+
+
+      <div id="skinList" class="sk-wrap">
+
+
+        <!-- SKIN SIDEBAR -->
+        <aside class="sk-side">
+
+
+          <h2 class="sk-title">
+            Skinlar
+          </h2>
+
+
+          <input id="skQuery" class="field" placeholder="Qidirish…" />
+
+
+          <div class="sk-seg">
+
+            <button class="sk-tab sel" data-sort="all">
+              Hammasi
+            </button>
+
+            <button class="sk-tab" data-sort="uses">
+              Mashhur
+            </button>
+
+            <button class="sk-tab" data-sort="new">
+              Yangi
+            </button>
+
+          </div>
+
+
+          <h4>
+            Kategoriyalar
+          </h4>
+
+
+          <div class="sk-cats" id="skCats"></div>
+
+
+          <div class="sk-actions-side">
+
+
+            <button class="go" id="skUpload">
+
+              <i class="fa-solid fa-upload"></i>
+
+              Skin yuklash
+
+            </button>
+
+
+            <button class="chip btn" id="skReset">
+
+              <i class="fa-solid fa-rotate-left"></i>
+
+              Nik skiniga qaytish
+
+            </button>
+
+
+            <input type="file" id="skUploadFile" accept="image/png" hidden />
+
+          </div>
+
+        </aside>
+
+
+        <!-- SKIN GRID -->
+        <div class="sk-grid" id="skGrid"></div>
+
+      </div>
+
+
+
+      <!-- SKIN DETAIL -->
+      <div id="skinDetail" hidden>
+
+
+        <button class="sk-back" id="skBack">
+
+          <i class="fa-solid fa-arrow-left"></i>
+
+          Skinlarga qaytish
+
+        </button>
+
+
+        <div class="sk-det">
+
+
+          <!-- SKIN VIEW -->
+          <div class="sk-view">
+
+
+            <canvas id="detCanvas"></canvas>
+
+
+            <div class="sk-vbtns">
+
+
+              <button id="detSpin" title="Aylanishni yoqish/o‘chirish">
+
+                <i class="fa-solid fa-rotate"></i>
+
+              </button>
+
+
+              <button id="detWalk" title="Yurish animatsiyasi">
+
+                <i class="fa-solid fa-person-walking"></i>
+
+              </button>
+
+            </div>
+
+
+            <small>
+              Aylantirish uchun sudrang
+            </small>
+
+          </div>
+
+
+
+          <!-- SKIN INFO -->
+          <div class="sk-info">
+            <span class="sk-chip" id="detCat"></span>
+            <h2 id="detName"></h2>
+            <p class="muted" id="detMeta"></p>
+            <div class="sk-actions">
+              <button class="go big" id="detUse">
+                <i class="fa-solid fa-check"></i>
+                Ushbu skinni tanlash
+              </button>
+              <button class="chip btn" id="detDl">
+                <i class="fa-solid fa-download"></i>
+                PNG yuklab olish
+              </button>
+            </div>
+            <small class="muted">
+              Launcherda qahramoningizga darhol qo‘llaniladi
+            </small>
+            <h4 class="sk-sim-title">
+              O‘xshash skinlar
+            </h4>
+
+
+            <div class="sk-sim" id="skSimilar"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         BACKGROUND PAGE
+    ================================================== -->
+
+    <section class="page" id="page-bg">
+
+
+      <button class="sk-back" id="bgBack">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Orqaga
+
+      </button>
+
+
+      <div class="bg-head">
+
+
+        <h2 class="sk-title">
+          Fon
+        </h2>
+
+
+        <div class="sk-seg">
+
+
+          <button class="bg-tab sel" data-k="all">
+            Hammasi
+          </button>
+
+
+          <button class="bg-tab" data-k="rasm">
+            Rasm
+          </button>
+
+
+          <button class="bg-tab" data-k="video">
+            Video
+          </button>
+
+        </div>
+
+
+        <button class="go" id="bgAdd">
+
+          <i class="fa-solid fa-plus"></i>
+
+          Fayl qo‘shish
+
+        </button>
+
+
+        <button class="chip btn" id="bgDefault">
+
+          <i class="fa-solid fa-rotate-left"></i>
+
+          Standart
+
+        </button>
+
+
+        <input type="file" id="bgFile" accept="image/*,video/mp4,video/webm" hidden />
+
+      </div>
+
+
+      <div class="bg-grid" id="bgGrid"></div>
+
+    </section>
+
+    <!-- =================================================
+         KIBER MARKET (3D KOSMETIKALAR: QANOTLAR, AKSESSUARLAR, 3D SKINLAR, PETLAR, PLASHTLAR)
+    ================================================== -->
+    <section class="page" id="page-market">
+      <div class="market-layout">
+
+        <!-- CHAP: ASOSIY 3D PREVIEW -->
+        <aside class="market-preview-side">
+          <div class="market-preview-card">
+            <div class="preview-badge" id="mItemBadge">QANOTLAR</div>
+
+            <div class="market-3d-stage">
+              <canvas id="marketCanvas" width="280" height="340"></canvas>
+              <img id="marketImgPreview" class="market-img-preview" alt="" hidden />
+            </div>
+
+            <div class="market-item-info">
+              <div class="m-title-row">
+                <h3 id="mItemTitle">beru</h3>
+                <span id="mItemRarity" class="rarity-badge-preview rarity-rare">NOYOB</span>
+              </div>
+              <p class="muted" id="mItemDesc">Lunar Client uslubidagi 3D kosmetika</p>
+              <div class="d-flex gap-2 align-items-center">
+                <div class="m-price-tag" id="mItemPrice"><i class="fa-solid fa-coins"></i> 99</div>
+                <button class="go big flex-grow-1" id="mBuyBtn">
+                  <i class="fa-solid fa-check"></i> <span>Tanlash</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- O'NG: KARTALAR GRIDI -->
+        <main class="market-main-side">
+          <div class="market-top-bar">
+            <div>
+              <h2 class="sk-title">Market</h2>
+              <small class="muted">Lunar Client uslubidagi 3D aksessuarlar, qanotlar, 3D skinlar va petlar</small>
+            </div>
+            <div class="market-search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="marketSearch" class="field market-search-input" placeholder="Qidirish (masalan: beru, godzilla, wirch)..." />
+            </div>
+          </div>
+
+          <div class="sk-seg market-tabs mb-3">
+            <button class="sk-tab sel" data-cat="wings"><i class="fa-solid fa-feather"></i> Qanotlar</button>
+            <button class="sk-tab" data-cat="accessories"><i class="fa-solid fa-crown"></i> Aksessuarlar</button>
+            <button class="sk-tab" data-cat="avatars"><i class="fa-solid fa-user-ninja"></i> 3D Skinlar</button>
+            <button class="sk-tab" data-cat="pets"><i class="fa-solid fa-paw"></i> Petlar</button>
+            <button class="sk-tab" data-cat="capes"><i class="fa-solid fa-flag"></i> Plashtlar</button>
+          </div>
+
+          <div class="market-grid" id="marketGrid"></div>
+        </main>
+
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+  <!-- RENDERER -->
+  <script src="renderer.js"></script>
+
+</body>
+
+</html>

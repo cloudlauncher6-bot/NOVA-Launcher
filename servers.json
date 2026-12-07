@@ -1,0 +1,4 @@
+[
+  { "name": "Birinchi server", "ip": "mc.example.com", "version": "1.20.1", "desc": "Bu yerga o‘z serveringiz IP sini yozing" },
+  { "name": "Ikkinchi server", "ip": "play.example.org", "version": "1.20.1", "desc": "Istalgancha server qo‘shish mumkin" }
+]

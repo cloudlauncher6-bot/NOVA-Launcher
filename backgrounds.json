@@ -1,0 +1,4 @@
+[
+  { "name": "Mening rasmim", "type": "image", "file": "backgrounds/rasm1.jpg" },
+  { "name": "Video fon", "type": "video", "file": "backgrounds/video1.mp4" }
+]
